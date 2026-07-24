@@ -1,0 +1,200 @@
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  padding: var(--spacing-24) 0 var(--spacing-16);
+}
+
+.pricing {
+  padding: 0 0 var(--spacing-24);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-8);
+  align-items: stretch;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pricingCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.recommended {
+  border-color: var(--accent-primary);
+  transform: scale(1);
+  z-index: 10;
+}
+
+@media (min-width: 768px) {
+  .recommended {
+    transform: scale(1.05);
+  }
+}
+
+.recommendedBadge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--accent-primary);
+  color: #000;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 10px rgba(0, 240, 255, 0.3);
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--spacing-8) !important;
+}
+
+.tierHeader {
+  margin-bottom: var(--spacing-6);
+}
+
+.tierName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-2);
+}
+
+.tierDescription {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  min-height: 42px;
+}
+
+.priceContainer {
+  margin-bottom: var(--spacing-8);
+  padding-bottom: var(--spacing-6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.price {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+}
+
+.featureList {
+  list-style: none;
+  margin-bottom: var(--spacing-8);
+  flex: 1;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-4);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.checkIcon {
+  width: 20px;
+  height: 20px;
+  color: var(--success);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.actionContainer {
+  margin-top: auto;
+}
+
+/* FAQ */
+.faq {
+  padding: var(--spacing-16) 0 var(--spacing-24);
+  background-color: var(--bg-secondary);
+}
+
+.faqList {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.faqItem {
+  background-color: var(--bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.faqQuestion {
+  padding: var(--spacing-4) var(--spacing-6);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none; /* Hide default arrow */
+}
+
+.faqQuestion::-webkit-details-marker {
+  display: none;
+}
+
+.faqIcon {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faqIcon::before, .faqIcon::after {
+  content: '';
+  position: absolute;
+  background-color: var(--text-secondary);
+  transition: transform var(--transition-normal);
+}
+
+.faqIcon::before {
+  width: 12px;
+  height: 2px;
+}
+
+.faqIcon::after {
+  width: 2px;
+  height: 12px;
+}
+
+details[open] .faqIcon::after {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+.faqAnswer {
+  padding: 0 var(--spacing-6) var(--spacing-4);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
